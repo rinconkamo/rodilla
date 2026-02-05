@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Kamo Rincon - Minimal Edition</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body, html {
+            width: 100%;
+            height: 100%;
+            background-color: #000;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+            font-family: 'Inter', sans-serif; /* Tipografía minimalista */
+            transition: background-color 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .stage {
+            position: relative;
+            height: 100vh;
+            width: auto;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            transition: filter 0.4s ease;
+        }
+
+        .img-fondo {
+            height: 100%;
+            width: auto;
+            max-width: 100vw;
+            object-fit: contain;
+            display: block;
+        }
+
+        .marco {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            border: 20px solid black;
+            pointer-events: none;
+            z-index: 10;
+        }
+
+        /* --- MENÚ VERTICAL DESPLAZADO AL BORDE --- */
+        .menu-vertical {
+            position: absolute;
+            right: 15%; /* Mayor separación del personaje hacia la derecha */
+            top: 50%; 
+            transform: translateY(-50%);
+            display: flex;
+            flex-direction: column;
+            gap: 30px; /* Más aire entre botones */
+            z-index: 20;
+            align-items: center; 
+        }
+
+        .boton {
+            background: none;
+            border: none;
+            color: black;
+            font-size: 11px; /* Más pequeña para ser más elegante */
+            text-transform: uppercase;
+            letter-spacing: 4px; /* Un poco más de aire entre letras para estilo minimal */
+            cursor: pointer;
+            font-weight: 300; /* Peso ligero para modernidad */
+            text-shadow: 0px 0px 1px rgba(255,255,255,0.5);
+            text-decoration: none;
+            transition: all 0.3s ease;
+            text-align: center;
+        }
+
+        /* --- VIBRACIÓN SUTIL --- */
+        @keyframes vibrate {
+            0% { transform: translate(0); }
+            25% { transform: translate(-1px, 1px); }
+            75% { transform: translate(1px, -1px); }
+            100% { transform: translate(0); }
+        }
+
+        .boton:hover {
+            animation: vibrate 0.1s linear infinite;
+            font-weight: 700; /* Se pone negrita al pasar el mouse */
+        }
+
+        /* --- EFECTOS HOVER --- */
+        body:has(.btn-negativo:hover) .stage { filter: invert(1); }
+        body:has(.btn-bw:hover) .stage { filter: grayscale(1); }
+        body:has(.btn-rojo:hover) { background-color: #ff0000; }
+
+        .btn-plus { font-size: 22px; margin-top: -5px; }
+
+        /* POPUP MINIMAL */
+        #popup {
+            display: none;
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background: white;
+            color: black;
+            padding: 15px 30px;
+            border: 1px solid black;
+            z-index: 100;
+            font-weight: 300;
+            letter-spacing: 5px;
+            font-size: 10px;
+        }
+
+        @media (max-width: 600px) {
+            .menu-vertical {
+                right: 8%; 
+                gap: 25px;
+            }
+            .boton { font-size: 9px; letter-spacing: 3px; }
+            .marco { border-width: 10px; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="stage">
+        <img src="fondo.png" alt="Kamo Rincon" class="img-fondo">
+        <div class="marco"></div>
+
+        <div class="menu-vertical">
+            <a href="https://www.youtube.com/watch?v=TRPx13s-AgA" target="_blank" class="boton btn-negativo">Rodilla al Mar</a>
+            <button class="boton btn-bw" onclick="mostrarPopup()">FunkconKoko</button>
+            <a href="https://rinconkamo.github.io/COREallkamo/" target="_blank" class="boton btn-rojo btn-plus">+</a >
+        </div>
+    </div>
+
+    <div id="popup" onclick="cerrarPopup()">Coming SOON</div>
+
+    <script>
+        function mostrarPopup() {
+            document.getElementById('popup').style.display = 'block';
+            setTimeout(cerrarPopup, 2000);
+        }
+        function cerrarPopup() {
+            document.getElementById('popup').style.display = 'none';
+        }
+    </script>
+
+</body>
+</html>
