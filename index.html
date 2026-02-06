@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>Kamo Rincon - Minimal Edition</title>
+    <title>Kamo Rincon - Precise Edition</title>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;700&display=swap" rel="stylesheet">
     <style>
         * {
@@ -20,25 +20,19 @@
             justify-content: center;
             align-items: center;
             overflow: hidden;
-            font-family: 'Inter', sans-serif; /* Tipografía minimalista */
-            transition: background-color 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            font-family: 'Inter', sans-serif;
         }
 
         .stage {
             position: relative;
             height: 100vh;
-            width: auto;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            transition: filter 0.4s ease;
+            display: inline-block;
         }
 
         .img-fondo {
             height: 100%;
             width: auto;
             max-width: 100vw;
-            object-fit: contain;
             display: block;
         }
 
@@ -53,35 +47,53 @@
             z-index: 10;
         }
 
-        /* --- MENÚ VERTICAL DESPLAZADO AL BORDE --- */
-        .menu-vertical {
+        /* --- MENÚ SUPERIOR (Escritorio - Sin cambios) --- */
+        .menu-superior {
             position: absolute;
-            right: 15%; /* Mayor separación del personaje hacia la derecha */
-            top: 50%; 
-            transform: translateY(-50%);
+            left: 50%;
+            top: 20%; 
+            transform: translateX(calc(-50% - 18px)); 
             display: flex;
             flex-direction: column;
-            gap: 30px; /* Más aire entre botones */
+            gap: 30px; 
             z-index: 20;
-            align-items: center; 
+            align-items: center;
+            width: 90%;
+        }
+
+        /* --- CONTENEDOR PLUS (Escritorio - Sin cambios) --- */
+        .contenedor-plus {
+            position: absolute;
+            left: 50%;
+            bottom: 12%; 
+            transform: translateX(calc(-50% - 18px)); 
+            margin-bottom: -75px; 
+            z-index: 20;
         }
 
         .boton {
             background: none;
             border: none;
             color: black;
-            font-size: 11px; /* Más pequeña para ser más elegante */
+            font-size: 11px;
             text-transform: uppercase;
-            letter-spacing: 4px; /* Un poco más de aire entre letras para estilo minimal */
+            letter-spacing: 3px;
             cursor: pointer;
-            font-weight: 300; /* Peso ligero para modernidad */
-            text-shadow: 0px 0px 1px rgba(255,255,255,0.5);
+            font-weight: 300;
+            text-shadow: 0px 0px 4px rgba(255,255,255,0.9);
             text-decoration: none;
             transition: all 0.3s ease;
             text-align: center;
+            white-space: nowrap;
         }
 
-        /* --- VIBRACIÓN SUTIL --- */
+        .btn-plus { 
+            font-size: 60px; 
+            font-weight: 700;
+            line-height: 1;
+            display: block;
+        }
+
         @keyframes vibrate {
             0% { transform: translate(0); }
             25% { transform: translate(-1px, 1px); }
@@ -91,67 +103,52 @@
 
         .boton:hover {
             animation: vibrate 0.1s linear infinite;
-            font-weight: 700; /* Se pone negrita al pasar el mouse */
+            font-weight: 700; 
         }
 
-        /* --- EFECTOS HOVER --- */
         body:has(.btn-negativo:hover) .stage { filter: invert(1); }
         body:has(.btn-bw:hover) .stage { filter: grayscale(1); }
-        body:has(.btn-rojo:hover) { background-color: #ff0000; }
+        body:has(.btn-pepitoria:hover) .stage { filter: sepia(1.2) brightness(0.8); }
 
-        .btn-plus { font-size: 22px; margin-top: -5px; }
-
-        /* POPUP MINIMAL */
-        #popup {
-            display: none;
-            position: fixed;
-            top: 50%;
-            left: 50%;
-            transform: translate(-50%, -50%);
-            background: white;
-            color: black;
-            padding: 15px 30px;
-            border: 1px solid black;
-            z-index: 100;
-            font-weight: 300;
-            letter-spacing: 5px;
-            font-size: 10px;
-        }
-
+        /* --- AJUSTES EXCLUSIVOS PARA MÓVIL --- */
         @media (max-width: 600px) {
-            .menu-vertical {
-                right: 8%; 
-                gap: 25px;
-            }
-            .boton { font-size: 9px; letter-spacing: 3px; }
             .marco { border-width: 10px; }
+            .boton { font-size: 9px; letter-spacing: 2px; }
+            .btn-plus { font-size: 45px; }
+            
+            .menu-superior { 
+                top: 20%; 
+                margin-top: -40px; 
+                gap: 20px; 
+                /* Desplazamiento de -18px + 15px = -3px a la izquierda del centro real */
+                transform: translateX(calc(-50% - 3px)); 
+            }
+            
+            .contenedor-plus { 
+                bottom: 13%;
+                /* Desplazamiento de -18px + 15px = -3px a la izquierda del centro real */
+                transform: translateX(calc(-50% - 3px));
+                margin-bottom: -70px; 
+            }
         }
     </style>
 </head>
 <body>
 
     <div class="stage">
-        <img src="fondo.png" alt="Kamo Rincon" class="img-fondo">
+        <img src="fondo2.jpg" alt="Kamo Rincon" class="img-fondo">
         <div class="marco"></div>
 
-        <div class="menu-vertical">
+        <div class="menu-superior">
             <a href="https://www.youtube.com/watch?v=TRPx13s-AgA" target="_blank" class="boton btn-negativo">Rodilla al Mar</a>
-            <button class="boton btn-bw" onclick="mostrarPopup()">FunkconKoko</button>
-            <a href="https://rinconkamo.github.io/COREallkamo/" target="_blank" class="boton btn-rojo btn-plus">+</a >
+            <a href="https://youtu.be/rSooIn0ZmVw" target="_blank" class="boton btn-bw">FunkconKoko</a>
+            <a href="https://youtu.be/bRnz8v9PcAY" target="_blank" class="boton btn-pepitoria">pepitoria picadito chiquito</a>
+        </div>
+
+        <div class="contenedor-plus">
+            <a href="https://rinconkamo.github.io/COREallkamo/" target="_blank" class="boton btn-rojo btn-plus">+</a>
         </div>
     </div>
-
-    <div id="popup" onclick="cerrarPopup()">Coming SOON</div>
-
-    <script>
-        function mostrarPopup() {
-            document.getElementById('popup').style.display = 'block';
-            setTimeout(cerrarPopup, 2000);
-        }
-        function cerrarPopup() {
-            document.getElementById('popup').style.display = 'none';
-        }
-    </script>
 
 </body>
 </html>
